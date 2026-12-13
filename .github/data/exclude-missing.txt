@@ -204,3 +204,27 @@
             arch: loongarch64
           - release: "15.1-zfs"
             arch: armv7
+          - release: "15.2"
+            arch: sparc64
+          - release: "15.2"
+            arch: s390x
+          - release: "15.2"
+            arch: i386
+          - release: "15.2"
+            arch: loongarch64
+          - release: "15.2"
+            arch: armv7
+          - release: "15.2-zfs"
+            arch: powerpc64
+          - release: "15.2-zfs"
+            arch: sparc64
+          - release: "15.2-zfs"
+            arch: ppc64le
+          - release: "15.2-zfs"
+            arch: s390x
+          - release: "15.2-zfs"
+            arch: i386
+          - release: "15.2-zfs"
+            arch: loongarch64
+          - release: "15.2-zfs"
+            arch: armv7

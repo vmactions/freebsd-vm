@@ -44,3 +44,7 @@
             arch: "powerpc64"
           - release: "15.1"
             arch: "ppc64le"
+          - release: "15.2"
+            arch: "powerpc64"
+          - release: "15.2"
+            arch: "ppc64le"

@@ -8,6 +8,8 @@ on:
       - '.github/tpl/*'
       - '.github/data/*'
       - '.github/workflows/readme.yml'
+      - 'conf/*'
+      
 
   release:
     types: [ published ]
