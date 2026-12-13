@@ -318,7 +318,7 @@ The VM is using all the cpu cores of the host by default, you can use `cpu` opti
 
 ## 5. Select release
 
-It uses [the FreeBSD 15.1](conf/default.release.conf) by default, you can use `release` option to use another version of FreeBSD:
+It uses [the FreeBSD 15.2](conf/default.release.conf) by default, you can use `release` option to use another version of FreeBSD:
 
 ```yaml
 ...
