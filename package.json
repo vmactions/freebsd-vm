@@ -1,6 +1,6 @@
 {
   "name": "vmactions-FreeBSD",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "GitHub actions for FreeBSD",
   "type": "module",
   "main": "index.js",
