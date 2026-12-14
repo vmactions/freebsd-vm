@@ -8,6 +8,10 @@ See all the supported VMs: [VMActions.org](https://vmactions.org)
 
 Powered by [AnyVM.org](https://anyvm.org)
 
+**VM Actions video tour (1:20)** &middot; [Watch on vmactions.org](https://vmactions.org/#video)
+
+https://github.com/user-attachments/assets/5a8c136d-ce30-4c16-bda7-f5084acc03b2
+
 ## :robot: AI Ready
 
 > [!TIP]
