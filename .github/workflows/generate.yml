@@ -88,6 +88,7 @@ jobs:
           #                emit a conf that breaks when sourced; skip it loudly
           sed_escape() { printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'; }
           unsafe() { case "$1" in *'"'*) return 0 ;; esac; return 1; }
+          badpin=""
           for f in conf/*.conf; do
             base="$(basename "$f" .conf)"
             case "$base" in
@@ -108,6 +109,18 @@ jobs:
             # exactly the legacy behavior.
             if [ ! -f "$idx" ]; then
               curl -fsSL "$url" -o "$idx" 2>/dev/null || : > "$idx"
+            fi
+            # "build": false means that builder release built no image for
+            # this tag (upstream deleted its media: plan9 11554 from v2.0.1,
+            # hyprbsd 15.1 from v2.0.4). Such a pin still boots today only
+            # because anyvm falls back to an API search of older releases,
+            # which is how plan9-vm ran 11554 on a v2.0.1 pin unnoticed for
+            # four months. Fail instead; the fix is the last builder release
+            # that built the image.
+            if jq -e --arg t "$base" '[.releases[] | select(.tag == $t and .build == false)] | length > 0' "$idx" >/dev/null 2>&1; then
+              echo "::error file=${f}::${base}: v${bv} does not ship ${os}-${base} (\"build\": false in ${url}); set BUILDER_VERSION to the last ${os}-builder release that built it"
+              badpin=1
+              continue
             fi
             # jq -e fails (non-zero) on null/absent, which `|| true` absorbs.
             methods="$(jq -re --arg t "$base" '.releases[] | select(.tag == $t) | .sync' "$idx" 2>/dev/null | tail -n 1 || true)"
@@ -137,6 +150,9 @@ jobs:
               echo "${base}: VM_SHUTDOWN_CMD=\"${shutcmd}\""
             fi
           done
+          if [ -n "$badpin" ]; then
+            exit 1
+          fi
 
       - name: Compute sync method map and missing-arch excludes
         run: |
