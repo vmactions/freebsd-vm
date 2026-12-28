@@ -30,6 +30,9 @@ inputs:
   nat:
     description: 'The NAT ports to FreeBSD vm'
     required: false
+  dns-server:
+    description: 'The DNS servers (IPv4) the vm uses, one per line. Default is the DNS server of the host runner.'
+    required: false
   usesh:
     description: 'Deprecated and ignored. The prepare/run scripts are always executed with sh.'
     required: false

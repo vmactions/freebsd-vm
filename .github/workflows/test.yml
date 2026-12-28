@@ -371,7 +371,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -743,7 +743,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -1178,7 +1178,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -1315,7 +1315,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -1382,7 +1382,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -1746,7 +1746,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1863,13 +1863,98 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in FreeBSD
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
         disable-cache: true
         run: |
           echo this is a normal command
+    - name: Collect VM debug artifacts
+      if: failure()
+      run: |
+        mkdir -p ./vm-debug-artifacts
+        find /home/runner/work/_actions -type d -name output 2>/dev/null | while read d; do
+          find "$d" -type f \( -name "*.log" -o -name "*.ppm" \) | while read f; do
+            rel="${f#/home/runner/work/_actions/}"
+            mkdir -p "./vm-debug-artifacts/$(dirname "$rel")"
+            cp "$f" "./vm-debug-artifacts/$rel"
+          done
+        done
+        echo "Collected:"
+        find ./vm-debug-artifacts -type f || true
+    - name: Upload VM debug artifacts
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: vm-debug-${{ github.job }}-${{ strategy.job-index }}
+        path: vm-debug-artifacts/
+        retention-days: 7
+        if-no-files-found: ignore
+
+  # dns-server: the VM looks up a name, and the query has to arrive at a DNS
+  # server that this job runs on the runner. Nothing else asks that server.
+  # The name does not exist, so the lookup itself fails; the check is what the
+  # server saw. Every guest runs this, so it follows testpass: sparse checkout,
+  # no prepare. The guests without an sshd have no getent and need their own
+  # lookup command.
+  testdnsserver:
+    strategy:
+      fail-fast: false
+    runs-on: ubuntu-26.04
+    name: dns-server FreeBSD
+    env:
+      GH_TOKEN: ${{ secrets.GH_TOKEN }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        sparse-checkout: |
+          conf
+          .github
+        sparse-checkout-cone-mode: true
+    - name: Start a DNS server
+      run: |
+        cat >/tmp/dns.py <<'EOF'
+        # Prints each query and passes it on to the runner's own DNS server.
+        import socket, socketserver, sys
+
+        class Handler(socketserver.BaseRequestHandler):
+            def handle(self):
+                query, sock = self.request
+                print(query, flush=True)
+                with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as up:
+                    up.settimeout(5)
+                    up.sendto(query, ("127.0.0.53", 53))
+                    sock.sendto(up.recv(4096), self.client_address)
+
+        socketserver.ThreadingUDPServer((sys.argv[1], 53), Handler).serve_forever()
+        EOF
+        ip=$(hostname -I | awk '{print $1}')
+        sudo nohup python3 /tmp/dns.py "$ip" >/tmp/dns.log 2>&1 &
+        sleep 1
+        [ -n "$(jobs -r)" ] || { cat /tmp/dns.log; exit 1; }
+        case "freebsd" in
+          plan9) lookup='echo anyvm-dns.test ip | ndb/dnsquery' ;;
+          reactos|libernt) lookup='ping -n 1 anyvm-dns.test' ;;
+          redox) lookup='dns anyvm-dns.test' ;;
+          riscos) lookup='Ping -c 1 anyvm-dns.test' ;;
+          # The pause lets a guest that rewrites its DNS settings late do so.
+          *) lookup='sleep 10; getent hosts anyvm-dns.test || ping -c 1 anyvm-dns.test' ;;
+        esac
+        echo "DNS_SERVER=$ip" >>"$GITHUB_ENV"
+        echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
+    - name: Test in FreeBSD
+      continue-on-error: true
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
+      with:
+        debug: true
+        dns-server: ${{ env.DNS_SERVER }}
+        run: |
+          ${{ env.LOOKUP }}
+    - name: Verify that the VM asked this DNS server
+      run: |
+        cat /tmp/dns.log
+        grep -i anyvm-dns /tmp/dns.log
     - name: Collect VM debug artifacts
       if: failure()
       run: |
@@ -1952,7 +2037,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in FreeBSD
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -2000,7 +2085,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -2131,7 +2216,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -2198,7 +2283,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -2283,7 +2368,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -2349,7 +2434,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         mem: 4096
         debug: true
@@ -2428,7 +2513,7 @@ jobs:
     - name: Test in FreeBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -2474,7 +2559,7 @@ jobs:
     - name: Test in FreeBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/freebsd-vm@bb5de7628012c28b1c63b5850282cb739a5124d7
+      uses: vmactions/freebsd-vm@8c7df23789d1fb61a0975118a27eefcae5466b47
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and

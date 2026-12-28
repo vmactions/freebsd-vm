@@ -863,6 +863,7 @@ async function main() {
     const mem = core.getInput("mem");
     const cpu = core.getInput("cpu");
     const nat = core.getInput("nat");
+    const dnsServers = core.getInput("dns-server").split(/[\s,]+/).filter(Boolean);
     const envs = core.getInput("envs");
     const prepare = core.getInput("prepare");
     const run = core.getInput("run");
@@ -1232,6 +1233,9 @@ async function main() {
         const cleanNat = trimmed.replace(/['"\s]/g, '');
         args.push("-p", cleanNat);
       }
+    }
+    for (const server of dnsServers) {
+      args.push("--dns-server", server);
     }
 
     let isScpOrRsync = false;

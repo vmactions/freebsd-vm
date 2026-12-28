@@ -418,6 +418,23 @@ You will be asked to input the username and password when you access the VNC lin
 See more: [debug on error](https://github.com/vmactions/.github/wiki/debug%E2%80%90on%E2%80%90error)
 
 
+## 12. DNS servers
+
+The VM uses the DNS server of the host runner by default. You can use the `dns-server` option to use other servers, one IPv4 address per line:
+
+```yaml
+...
+    - name: Test
+      id: test
+      uses: {{GITHUB_REPOSITORY}}@{{LATEST_MAJOR}}
+      with:
+        dns-server: |
+          1.1.1.1
+          8.8.8.8
+...
+```
+
+
 
 # Under the hood
 
