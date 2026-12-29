@@ -93,9 +93,11 @@ function parseConfig(filePath, initialEnv = {}) {
 // carries a dash of its own: GhostBSD ships "26.1-xfce", Solaris "11.4-gcc-14",
 // OmniOS "r151058-build". Keep in sync with ARCHES in
 // .github/tpl/generate.tpl.yml, the arch matrix in .github/tpl/test.tpl.yml,
-// and the two arch regexes in bump.py.
+// ARCHES in bump.py and the README release list in
+// .github/workflows/readme.yml; tests/test_arches.py checks all of them.
 const CONF_ARCHES = [
-  "aarch64", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64"
+  "aarch64", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64",
+  "armv7", "powerpc", "alpha"
 ];
 
 // Split one release component into the pieces a human compares: runs of digits
@@ -565,8 +567,8 @@ async function install(arch, sync, builderVersion, debug, disableCache) {
     } else if (arch === 'aarch64' || arch === 'arm64') {
       pkgs.push("qemu-system-arm", "qemu-efi-aarch64", "ipxe-qemu");
     } else {
-      // qemu-system-misc covers the "misc" targets (loongarch64, and riscv64
-      // up to Ubuntu 24.04 -- see below), but ppc64 / sparc64 / s390x ship in
+      // qemu-system-misc covers the "misc" targets (loongarch64, alpha, and riscv64
+      // up to Ubuntu 24.04 -- see below), but ppc / sparc64 / s390x ship in
       // their own packages on Ubuntu. These only *recommend* seabios (which
       // --no-install-recommends skips), unlike qemu-system-x86 which depends
       // on it; install it explicitly so the VGA romfiles (e.g.
@@ -595,7 +597,7 @@ async function install(arch, sync, builderVersion, debug, disableCache) {
         }
       }
       pkgs.push(miscPkg, "u-boot-qemu", "ipxe-qemu", "seabios");
-      if (arch === 'powerpc64' || arch === 'ppc64' || arch === 'ppc64le') {
+      if (arch === 'powerpc' || arch === 'powerpc64' || arch === 'ppc64' || arch === 'ppc64le') {
         pkgs.push("qemu-system-ppc");
       } else if (arch === 'sparc64' || arch === 'sparc') {
         pkgs.push("qemu-system-sparc");

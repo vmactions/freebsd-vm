@@ -61,7 +61,7 @@ jobs:
                 # has 12, 13, 14 and 15 -- each one resolves on its own, so say
                 # so instead of leaving the default's major as the only example.
                 MAJORS="$(ls conf/ | sed -n 's/\.conf$//p' | sed '/^default\.release$/d' \
-                  | sed 's/-\(aarch64\|riscv64\|powerpc64\|sparc64\|ppc64le\|s390x\|i386\|loongarch64\)$//' \
+                  | sed 's/-\(aarch64\|riscv64\|powerpc64\|sparc64\|ppc64le\|s390x\|i386\|loongarch64\|armv7\|powerpc\|alpha\)$//' \
                   | cut -d . -f 1 | sort -u -V | tr '\n' ',' | sed 's/,$//' | sed 's/,/, /g')"
                 printf 'You can also give only the leading, `.` separated part of a release. The newest release that starts with it is used, so the workflow does not have to be edited for every point release:\n\n'
                 printf '```yaml\n...\n    - name: Test\n      id: test\n      uses: %s@%s\n      with:\n        release: "%s"\n...\n```\n\n' "${{ github.repository }}" "$LATEST_MAJOR" "$FIRST_PART"
