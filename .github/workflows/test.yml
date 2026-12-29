@@ -375,7 +375,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -751,7 +751,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -1190,7 +1190,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -1327,7 +1327,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -1394,7 +1394,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -1762,7 +1762,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1879,7 +1879,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in FreeBSD
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1961,7 +1961,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in FreeBSD
       continue-on-error: true
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -2053,7 +2053,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in FreeBSD
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -2101,7 +2101,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -2232,7 +2232,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -2299,7 +2299,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -2384,7 +2384,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -2450,7 +2450,7 @@ jobs:
     - name: Test in FreeBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":["nfs","scp","tar"],"sparc64":[],"ppc64le":["nfs","scp","tar"],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         mem: 4096
         debug: true
@@ -2529,7 +2529,7 @@ jobs:
     - name: Test in FreeBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -2575,7 +2575,7 @@ jobs:
     - name: Test in FreeBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45
+      uses: vmactions/freebsd-vm@fc2f8dac2b6d6572f3443f5893e291644695875c
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
