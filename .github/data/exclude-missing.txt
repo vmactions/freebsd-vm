@@ -10,6 +10,10 @@
             arch: loongarch64
           - release: "13.2"
             arch: armv7
+          - release: "13.2"
+            arch: powerpc
+          - release: "13.2"
+            arch: alpha
           - release: "13.3"
             arch: sparc64
           - release: "13.3"
@@ -22,6 +26,10 @@
             arch: loongarch64
           - release: "13.3"
             arch: armv7
+          - release: "13.3"
+            arch: powerpc
+          - release: "13.3"
+            arch: alpha
           - release: "13.4"
             arch: riscv64
           - release: "13.4"
@@ -36,6 +44,10 @@
             arch: loongarch64
           - release: "13.4"
             arch: armv7
+          - release: "13.4"
+            arch: powerpc
+          - release: "13.4"
+            arch: alpha
           - release: "13.5"
             arch: sparc64
           - release: "13.5"
@@ -48,6 +60,10 @@
             arch: loongarch64
           - release: "13.5"
             arch: armv7
+          - release: "13.5"
+            arch: powerpc
+          - release: "13.5"
+            arch: alpha
           - release: "14.0"
             arch: sparc64
           - release: "14.0"
@@ -60,6 +76,10 @@
             arch: loongarch64
           - release: "14.0"
             arch: armv7
+          - release: "14.0"
+            arch: powerpc
+          - release: "14.0"
+            arch: alpha
           - release: "14.1"
             arch: sparc64
           - release: "14.1"
@@ -72,6 +92,10 @@
             arch: loongarch64
           - release: "14.1"
             arch: armv7
+          - release: "14.1"
+            arch: powerpc
+          - release: "14.1"
+            arch: alpha
           - release: "14.2"
             arch: sparc64
           - release: "14.2"
@@ -84,6 +108,10 @@
             arch: loongarch64
           - release: "14.2"
             arch: armv7
+          - release: "14.2"
+            arch: powerpc
+          - release: "14.2"
+            arch: alpha
           - release: "14.3"
             arch: sparc64
           - release: "14.3"
@@ -96,6 +124,10 @@
             arch: loongarch64
           - release: "14.3"
             arch: armv7
+          - release: "14.3"
+            arch: powerpc
+          - release: "14.3"
+            arch: alpha
           - release: "14.4"
             arch: sparc64
           - release: "14.4"
@@ -108,6 +140,10 @@
             arch: loongarch64
           - release: "14.4"
             arch: armv7
+          - release: "14.4"
+            arch: powerpc
+          - release: "14.4"
+            arch: alpha
           - release: "14.5"
             arch: sparc64
           - release: "14.5"
@@ -118,6 +154,10 @@
             arch: loongarch64
           - release: "14.5"
             arch: armv7
+          - release: "14.5"
+            arch: powerpc
+          - release: "14.5"
+            arch: alpha
           - release: "15.0"
             arch: sparc64
           - release: "15.0"
@@ -130,6 +170,10 @@
             arch: loongarch64
           - release: "15.0"
             arch: armv7
+          - release: "15.0"
+            arch: powerpc
+          - release: "15.0"
+            arch: alpha
           - release: "15.1"
             arch: sparc64
           - release: "15.1"
@@ -140,6 +184,10 @@
             arch: loongarch64
           - release: "15.1"
             arch: armv7
+          - release: "15.1"
+            arch: powerpc
+          - release: "15.1"
+            arch: alpha
           - release: "10.4"
             arch: aarch64
           - release: "10.4"
@@ -158,6 +206,10 @@
             arch: loongarch64
           - release: "10.4"
             arch: armv7
+          - release: "10.4"
+            arch: powerpc
+          - release: "10.4"
+            arch: alpha
           - release: "11.4"
             arch: aarch64
           - release: "11.4"
@@ -176,6 +228,10 @@
             arch: loongarch64
           - release: "11.4"
             arch: armv7
+          - release: "11.4"
+            arch: powerpc
+          - release: "11.4"
+            arch: alpha
           - release: "15.0-zfs"
             arch: powerpc64
           - release: "15.0-zfs"
@@ -190,6 +246,10 @@
             arch: loongarch64
           - release: "15.0-zfs"
             arch: armv7
+          - release: "15.0-zfs"
+            arch: powerpc
+          - release: "15.0-zfs"
+            arch: alpha
           - release: "15.1-zfs"
             arch: powerpc64
           - release: "15.1-zfs"
@@ -204,6 +264,10 @@
             arch: loongarch64
           - release: "15.1-zfs"
             arch: armv7
+          - release: "15.1-zfs"
+            arch: powerpc
+          - release: "15.1-zfs"
+            arch: alpha
           - release: "15.2"
             arch: sparc64
           - release: "15.2"
@@ -214,6 +278,10 @@
             arch: loongarch64
           - release: "15.2"
             arch: armv7
+          - release: "15.2"
+            arch: powerpc
+          - release: "15.2"
+            arch: alpha
           - release: "15.2-zfs"
             arch: powerpc64
           - release: "15.2-zfs"
@@ -228,3 +296,7 @@
             arch: loongarch64
           - release: "15.2-zfs"
             arch: armv7
+          - release: "15.2-zfs"
+            arch: powerpc
+          - release: "15.2-zfs"
+            arch: alpha
