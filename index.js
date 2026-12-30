@@ -1108,6 +1108,21 @@ async function main() {
     }
 
     core.startGroup("Installing dependencies and restoring cache");
+    // The install and the restore share the disk, so let the kernel write the
+    // unpacked image out later, after about 2 minutes or when memory gets short:
+    // on freebsd-vm that took the two from a median 29s to 17s. The settings
+    // stay: put back before or after the boot of the VM, the image went to the
+    // disk at once and slowed the boot or the sync. So only on the runners of
+    // GitHub, which are gone after the job; a self-hosted one is not ours to
+    // change.
+    if (process.platform === 'linux' && process.env.RUNNER_ENVIRONMENT === 'github-hosted' &&
+        cacheDir && !cacheDirInput) {
+      try {
+        await exec.exec("sudo", ["sysctl", "-w", "vm.dirty_background_ratio=60", "vm.dirty_ratio=80", "vm.dirty_expire_centisecs=12000"]);
+      } catch (e) {
+        core.info(`Could not set vm.dirty_*: ${e.message}`);
+      }
+    }
     // Only the VM start needs the packages, so the cache restore below runs
     // while they install: one after the other, the two took about 12s and
     // 14.5s on freebsd-vm.
