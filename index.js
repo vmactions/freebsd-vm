@@ -1034,10 +1034,6 @@ async function main() {
     }
     core.endGroup();
 
-    core.startGroup("Installing dependencies");
-    await install(arch, sync, builderVersion, debug, disableCache);
-    core.endGroup();
-
     // 4. Start VM
     // Params mapping:
     // anyvm.py --os <os> --release <release> --builder <builder> ... -d
@@ -1093,7 +1089,6 @@ async function main() {
     }
     let prepRestored = false;
 
-    core.startGroup("Cache");
     if (cacheSupported && !disableCache) {
       // Default under <work>/_actions/_vmcache, NOT os.tmpdir(): the
       // ubuntu-26.04 runner image enforces a disk quota on /tmp smaller than
@@ -1110,7 +1105,26 @@ async function main() {
       if (!fs.existsSync(cacheDir)) {
         fs.mkdirSync(cacheDir, { recursive: true });
       }
+    }
 
+    core.startGroup("Installing dependencies and restoring cache");
+    // Only the VM start needs the packages, so the cache restore below runs
+    // while they install: one after the other, the two took about 12s and
+    // 14.5s on freebsd-vm.
+    const installed = install(arch, sync, builderVersion, debug, disableCache);
+    // The await after the restore reports a failure. Without this handler,
+    // one during the restore would end node as an unhandled rejection.
+    installed.catch(() => { });
+    // Linux only: @actions/cache looks for zstd to pick its compression, which
+    // is part of the cache version, and on macOS the install can be what
+    // brings zstd in. Not with a cache-dir from the user either: a cache miss
+    // clears that directory, which a failed install must not lead to, and it
+    // can be the one the install keeps its .deb files in.
+    if (process.platform !== 'linux' || cacheDirInput) {
+      await installed;
+    }
+
+    if (cacheSupported && !disableCache) {
       if (cacheAfterPrepare) {
         try {
           const prepKeyHit = await cache.restoreCache([cacheDir], prepCacheKey);
@@ -1201,6 +1215,7 @@ async function main() {
     } else {
       core.info(`anyvm cache-dir skip cache (cacheSupported: ${cacheSupported}, disableCache: ${disableCache}).`);
     }
+    await installed;
     core.endGroup();
     core.setOutput("cache-after-prepare-hit", prepRestored ? "true" : "false");
 
